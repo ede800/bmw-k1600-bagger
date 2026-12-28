@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMW K 1600 B — L'Expérience Bagger 6-Cylindres</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Three.js & OrbitControls via CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="brand">
+        <span class="brand-badge">BMW</span>
+        <span class="brand-name">K 1600 <strong>B</strong></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#viewer-3d">Vue 3D</a>
+        <a href="#pour-contre">Pour & Contre</a>
+        <a href="#concurrentes">Concurrentes</a>
+        <a href="#entretien">Entretien</a>
+        <a href="#pour-qui">Pour qui ?</a>
+      </nav>
+      <a href="#viewer-3d" class="btn btn-primary btn-sm">Explorer en 3D</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="hero-bg-glow"></div>
+    <div class="container hero-content">
+      <div class="hero-text">
+        <div class="pill">6-Cylindres en Ligne • 1 649 cm³ • Bagger</div>
+        <h1>L'art du voyage,<br /><span class="gradient-text">propulsé par six cylindres.</span></h1>
+        <p class="hero-subtitle">
+          La BMW K 1600 Bagger réinvente le grand tourisme à l'américaine avec la précision allemande :
+          un châssis Duolever, un couple titanesque de 180 Nm et une silhouette basse et fuselée.
+        </p>
+        <div class="hero-actions">
+          <a href="#viewer-3d" class="btn btn-primary">Lancer la vue 3D interactive</a>
+          <a href="#pour-contre" class="btn btn-ghost">Découvrir l'analyse</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-val">160 ch</span>
+            <span class="stat-label">à 6 750 tr/min</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">180 Nm</span>
+            <span class="stat-label">à 5 250 tr/min</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">344 kg</span>
+            <span class="stat-label">en ordre de marche</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">10,25"</span>
+            <span class="stat-label">Écran TFT connecté</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 3D Viewer Section -->
+  <section id="viewer-3d" class="section viewer-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Expérience Interactive</span>
+        <h2>La K 1600 Bagger en 3D</h2>
+        <p>Faites pivoter la moto, changez sa livrée, inspectez les composants clés ou écoutez le 6-cylindres.</p>
+      </div>
+
+      <div class="viewer-wrapper">
+        <div id="canvas-container" class="canvas-container">
+          <div class="canvas-overlay-top">
+            <span class="hint-badge">🖱️ Glisser pour pivoter • Molette pour zoomer</span>
+          </div>
+          <div id="hotspot-info" class="hotspot-info hidden">
+            <button id="close-hotspot" class="close-btn" aria-label="Fermer">&times;</button>
+            <h4 id="hotspot-title">Composant</h4>
+            <p id="hotspot-desc">Description</p>
+          </div>
+        </div>
+
+        <div class="viewer-controls">
+          <div class="control-group">
+            <label>Livrée / Couleur</label>
+            <div class="color-swatches">
+              <button class="swatch active" data-color="#1a1d24" data-name="Black Storm Metallic" title="Black Storm Metallic" style="background: #1a1d24;"></button>
+              <button class="swatch" data-color="#4a4e54" data-name="Manhattan Metallic" title="Manhattan Metallic" style="background: #4a4e54;"></button>
+              <button class="swatch" data-color="#16325b" data-name="Option 719 Midnight" title="Option 719 Midnight" style="background: #16325b;"></button>
+              <button class="swatch" data-color="#8b1e24" data-name="Mars Red Metallic" title="Mars Red Metallic" style="background: #8b1e24;"></button>
+            </div>
+            <span id="color-name" class="color-label">Black Storm Metallic</span>
+          </div>
+
+          <div class="control-group">
+            <label>Points d'intérêt (Hotspots)</label>
+            <div class="hotspot-buttons">
+              <button class="btn-chip" data-hotspot="engine">⚙️ Moteur 6-Cylindres</button>
+              <button class="btn-chip" data-hotspot="duolever">🔩 Train avant Duolever</button>
+              <button class="btn-chip" data-hotspot="bags">🧳 Valises Bagger</button>
+              <button class="btn-chip" data-hotspot="tft">📱 Cockpit TFT 10,25"</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Actions & Audio</label>
+            <div class="action-buttons">
+              <button id="btn-autorotate" class="btn btn-sm btn-outline active">🔄 Rotation auto</button>
+              <button id="btn-rev" class="btn btn-sm btn-primary">🔊 Coup de gaz (6-cyl)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pros & Cons Section -->
+  <section id="pour-contre" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Analyse Objective</span>
+        <h2>Pour & Contre</h2>
+        <p>Ce qui fait de la K 1600 Bagger une machine d'exception, et ce qu'il faut savoir avant de signer.</p>
+      </div>
+
+      <div class="pros-cons-grid">
+        <div class="card card-pros">
+          <div class="card-header">
+            <span class="icon-circle pros-icon">✓</span>
+            <h3>Les Points Forts (Pour)</h3>
+          </div>
+          <ul class="feature-list">
+            <li>
+              <strong>Un 6-cylindres en ligne magistral</strong>
+              <span>Souplesse électrique dès 1 000 tr/min, allonge rageuse et sonorité feutrée unique sur le marché.</span>
+            </li>
+            <li>
+              <strong>Tenue de route & Duolever</strong>
+              <span>Le train avant Duolever et la suspension électronique Dynamic ESA gomment la route et offrent une précision chirurgicale en courbe.</span>
+            </li>
+            <li>
+              <strong>Confort royal en duo comme en solo</strong>
+              <span>Position détendue, marchepieds (en option), régulateur adaptatif, poignées et selles chauffantes, marche arrière électrique.</span>
+            </li>
+            <li>
+              <strong>Technologie embarquée</strong>
+              <span>Écran TFT 10,25 pouces avec navigation intégrée, éclairage adaptatif en virage et connectivité complète.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card card-cons">
+          <div class="card-header">
+            <span class="icon-circle cons-icon">✕</span>
+            <h3>Les Limites (Contre)</h3>
+          </div>
+          <ul class="feature-list">
+            <li>
+              <strong>Poids conséquent (344 kg)</strong>
+              <span>À l'arrêt ou en manœuvre lente, le gabarit impose le respect (même si la marche arrière aide énormément).</span>
+            </li>
+            <li>
+              <strong>Garde au sol limitée</strong>
+              <span>En conduite très sportive, les repose-pieds ou marchepieds frottent plus vite que sur une GT classique.</span>
+            </li>
+            <li>
+              <strong>Chaleur moteur en ville</strong>
+              <span>Le gros 6-cylindres dégage une chaleur notable dans les embouteillages estivaux.</span>
+            </li>
+            <li>
+              <strong>Budget d'achat et d'entretien</strong>
+              <span>Tarif premium (~28 000 €+ avec options) et coût des révisions/pneus à la hauteur de la catégorie.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Competitors Section -->
+  <section id="concurrentes" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Face à la concurrence</span>
+        <h2>Ses Concurrentes & Pourquoi</h2>
+        <p>Comment la BMW K 1600 B se positionne face aux reines du segment Bagger et Touring.</p>
+      </div>
+
+      <div class="competitors-grid">
+        <div class="card competitor-card">
+          <div class="comp-badge">La rivale technologique</div>
+          <h3>Honda Gold Wing (Bagger / Tour)</h3>
+          <p class="comp-engine">Flat-6 • 1 833 cm³ • 126 ch • 170 Nm</p>
+          <p class="comp-desc">
+            <strong>Pourquoi c'est sa vraie rivale :</strong> Seule autre moto du marché à proposer un 6-cylindres. La Honda mise sur la douceur absolue, la boîte DCT à double embrayage et une fiabilité légendaire.
+          </p>
+          <div class="comp-verdict">
+            <span><strong>Avantage BMW :</strong> Moteur plus vif (+34 ch), châssis plus sportif et agile.</span>
+          </div>
+        </div>
+
+        <div class="card competitor-card">
+          <div class="comp-badge">L'icône américaine</div>
+          <h3>Harley-Davidson Street Glide</h3>
+          <p class="comp-engine">V-Twin Milwaukee-Eight 117 • 1 923 cm³ • 107 ch</p>
+          <p class="comp-desc">
+            <strong>Pourquoi elle s'oppose :</strong> C'est la référence culturelle du Bagger. On l'achète pour le couple à très bas régime, les vibrations authentiques, le style et la personnalisation infinie.
+          </p>
+          <div class="comp-verdict">
+            <span><strong>Avantage BMW :</strong> Freinage, confort de suspension, puissance et protection nettement supérieurs.</span>
+          </div>
+        </div>
+
+        <div class="card competitor-card">
+          <div class="comp-badge">La muscle-bagger US</div>
+          <h3>Indian Challenger / Chieftain</h3>
+          <p class="comp-engine">V-Twin PowerPlus • 1 768 cm³ • 122 ch • 178 Nm</p>
+          <p class="comp-desc">
+            <strong>Pourquoi elle compte :</strong> Avec son V-Twin refroidi par liquide et sa fourche inversée, l'Indian Challenger est la bagger américaine la plus moderne et performante.
+          </p>
+          <div class="comp-verdict">
+            <span><strong>Avantage BMW :</strong> Onctuosité du 6-cylindres, réseau de concessionnaires plus dense en Europe.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Maintenance Section -->
+  <section id="entretien" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Longévité & Fiabilité</span>
+        <h2>Conseils d'Entretien</h2>
+        <p>Un 6-cylindres BMW est conçu pour avaler 150 000+ km, à condition de respecter ces points clés.</p>
+      </div>
+
+      <div class="maintenance-grid">
+        <div class="maint-card">
+          <span class="maint-km">Tous les 10 000 km / 1 an</span>
+          <h4>Vidange & Filtre</h4>
+          <p>Utilisez impérativement une huile synthétique <strong>5W-40</strong> répondant aux normes BMW (API SL / JASO MA2). Vérifiez aussi le liquide de frein.</p>
+        </div>
+        <div class="maint-card">
+          <span class="maint-km">Tous les 20 000 km</span>
+          <h4>Pont arrière (Cardan)</h4>
+          <p>Vidangez l'huile de couple conique. Le cardan évite l'entretien de chaîne, mais son huile doit rester propre pour préserver les roulements.</p>
+        </div>
+        <div class="maint-card">
+          <span class="maint-km">Tous les 30 000 km</span>
+          <h4>Jeu aux soupapes & Bougies</h4>
+          <p>Grosse révision : contrôle du jeu des 24 soupapes et remplacement des 6 bougies. C'est l'opération la plus coûteuse mais cruciale.</p>
+        </div>
+        <div class="maint-card">
+          <span class="maint-km">Vigilance permanente</span>
+          <h4>Pneus GT & Batterie</h4>
+          <p>Montez des pneus carcasse renforcée (type <em>GT</em>) pour supporter les 344 kg. Gardez la batterie sur mainteneur de charge l'hiver (électronique gourmande).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Target Audience + Mini Quiz -->
+  <section id="pour-qui" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Profil du Pilote</span>
+        <h2>C'est fait pour qui ?</h2>
+        <p>La K 1600 Bagger n'est pas une moto ordinaire. Voici les profils qui en tombent amoureux.</p>
+      </div>
+
+      <div class="audience-grid">
+        <div class="audience-card">
+          <div class="aud-emoji">🛣️</div>
+          <h4>Le Grand Rouleur</h4>
+          <p>Vous avalez 500 à 800 km par jour sur autoroute et grandes nationales sans vouloir descendre de selle fatigué.</p>
+        </div>
+        <div class="audience-card">
+          <div class="aud-emoji">🎼</div>
+          <h4>L'Esthète Mécanique</h4>
+          <p>Vous cherchez la noblesse d'un 6-cylindres en ligne capable de reprendre en 6e à 40 km/h comme de hurler à 8 500 tr/min.</p>
+        </div>
+        <div class="audience-card">
+          <div class="aud-emoji">😎</div>
+          <h4>Le Cruiser Moderne</h4>
+          <p>Vous aimez le look bas et agressif des Baggers américains, mais vous refusez de sacrifier le freinage et la tenue de route.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Mini Quiz -->
+      <div class="quiz-box">
+        <h3>Test rapide : La K 1600 Bagger est-elle faite pour vous ?</h3>
+        <div id="quiz-content">
+          <p id="quiz-question" class="quiz-q">1. Quel est votre terrain de jeu principal ?</p>
+          <div id="quiz-options" class="quiz-opts">
+            <button class="btn btn-outline quiz-opt" data-score="2">Longs trajets, nationales & autoroutes</button>
+            <button class="btn btn-outline quiz-opt" data-score="0">Centre-ville dense et trajets de 5 km</button>
+            <button class="btn btn-outline quiz-opt" data-score="1">Balades du dimanche en duo</button>
+          </div>
+        </div>
+        <div id="quiz-result" class="quiz-result hidden">
+          <h4 id="quiz-verdict"></h4>
+          <p id="quiz-detail"></p>
+          <button id="quiz-reset" class="btn btn-sm btn-primary">Recommencer le test</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>BMW K 1600 Bagger Showcase • Projet Web Interactif 3D</p>
+      <p class="footer-note">Conçu avec Three.js & Web Audio API • Hébergé localement</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
